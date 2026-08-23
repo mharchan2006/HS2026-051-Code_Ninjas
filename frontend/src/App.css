@@ -53,6 +53,83 @@
   padding: 40px 24px 80px;
 }
 
+.hero--with-sidebar {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-content {
+  min-width: 0;
+}
+
+.sidebar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.sidebar-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.sidebar-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.sidebar-card__text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .hero--with-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .app-sidebar {
+    position: static;
+    order: 2;
+  }
+  .app-content {
+    order: 1;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px 24px 32px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .hero h1 {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
@@ -442,11 +519,11 @@
   }
 }
 
-/* High risk state: big, red, sword out, stern face */
+/* High risk state: big, red, sword out, stern face — drops in from above */
 .mascot--high-risk {
   width: 120px;
   height: 132px;
-  animation: mascotPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: mascotDropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .mascot--high-risk .mascot__shield {
@@ -466,15 +543,18 @@
   transform: translateY(0) rotate(-15deg);
 }
 
-@keyframes mascotPop {
+@keyframes mascotDropIn {
   0% {
-    transform: scale(0.6);
+    transform: translateY(-70px) scale(0.75);
+    opacity: 0;
   }
-  60% {
-    transform: scale(1.1);
+  65% {
+    transform: translateY(8px) scale(1.08);
+    opacity: 1;
   }
   100% {
-    transform: scale(1);
+    transform: translateY(0) scale(1);
+    opacity: 1;
   }
 }
 
@@ -911,4 +991,68 @@
   width: auto;
   padding: 10px 18px;
   flex-shrink: 0;
+}
+
+/* ---------- Try an example buttons ---------- */
+.examples {
+  margin-bottom: 18px;
+}
+
+.examples__label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.examples__buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.example-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.example-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.example-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.example-btn--high {
+  color: var(--red);
+  border-color: var(--red);
+}
+.example-btn--high:hover:not(:disabled) {
+  background: var(--red-soft);
+}
+
+.example-btn--medium {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.example-btn--medium:hover:not(:disabled) {
+  background: var(--amber-soft);
+}
+
+.example-btn--low {
+  color: var(--green);
+  border-color: var(--green);
+}
+.example-btn--low:hover:not(:disabled) {
+  background: var(--green-soft);
 }

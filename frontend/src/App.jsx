@@ -17,6 +17,37 @@ const EXPLAIN_MODES = [
   { code: "detailed", label: "Detailed" },
 ];
 
+const EXAMPLE_OFFERS = [
+  {
+    level: "High",
+    source: "WhatsApp",
+    text: `Congratulations!! You are SELECTED for Data Entry Internship at Google India.
+Salary: ₹45,000/month, work only 2 hours daily from home.
+To confirm your seat, pay a refundable registration fee of ₹1500 to this
+UPI ID: hrgoogle2024@ybl within 24 hours or your slot will be given to
+someone else. Send your Aadhar card photo and bank details to confirm.
+Apply now: https://google-careers-in.xyz/apply
+Contact only on WhatsApp: +91 98765xxxxx`,
+  },
+  {
+    level: "Medium",
+    source: "Email",
+    text: `Hi, we're hiring for a Social Media Marketing Intern role at a growing
+startup. Stipend ₹8,000/month, 3 months, remote. We need someone who can
+join immediately. Please share your resume and a recent photo to
+hr.marketingteam@gmail.com to proceed. Limited seats available this week!`,
+  },
+  {
+    level: "Low",
+    source: "Email",
+    text: `Dear Candidate, thank you for applying to the Software Engineering
+Internship at Zoho Corporation. We'd like to invite you for a technical
+interview on Tuesday at 3 PM via our official portal. Please confirm your
+availability by replying to this email or visiting careers.zoho.com to
+schedule. No fees are required at any stage of our hiring process.`,
+  },
+];
+
 export default function App() {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem("scamcheck_user");
@@ -181,6 +212,12 @@ export default function App() {
     }
   }
 
+  function loadExample(example) {
+    setRawText(example.text);
+    setSource(example.source);
+    setError(null);
+  }
+
   function loadFromHistory(entry) {
     setResult(entry);
     setRawText(entry.opportunity.rawText);
@@ -239,6 +276,7 @@ export default function App() {
             </form>
           </section>
         </main>
+        <footer className="footer">© 2026 Code Ninjas</footer>
       </div>
     );
   }
@@ -248,7 +286,7 @@ export default function App() {
     <div className="page">
       <header className="header">
         <div className="header__brand">
-          <MascotShield state={mascotState} />
+          <MascotShield key={result?.opportunity?.id || "idle"} state={mascotState} />
           <span className="header__title">ScamCheck</span>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
@@ -276,7 +314,31 @@ export default function App() {
         </div>
       </header>
 
-      <main className="hero">
+      <main className="hero hero--with-sidebar">
+        <aside className="app-sidebar">
+          <div className="sidebar-card">
+            <span className="sidebar-badge">How it works</span>
+            <ul>
+              <li>Paste the offer text you received</li>
+              <li>Gemini scans it for scam red flags</li>
+              <li>Get a risk score, explanation, and next steps</li>
+            </ul>
+          </div>
+          <div className="sidebar-card">
+            <span className="sidebar-badge">Stay safe</span>
+            <ul>
+              <li>Never pay to "confirm" a job offer</li>
+              <li>Verify the company's official website</li>
+              <li>Don't share ID or bank details upfront</li>
+            </ul>
+          </div>
+          <div className="sidebar-card">
+            <span className="sidebar-badge">Team</span>
+            <p className="sidebar-card__text">Built by Code Ninjas.</p>
+          </div>
+        </aside>
+
+        <div className="app-content">
         {view === "history" && (
           <section className="history">
             <h2 className="results__heading">Past checks</h2>
@@ -361,6 +423,23 @@ export default function App() {
             </p>
 
             <section className="card">
+              <div className="examples">
+                <span className="examples__label">Try an example:</span>
+                <div className="examples__buttons">
+                  {EXAMPLE_OFFERS.map((example) => (
+                    <button
+                      key={example.level}
+                      type="button"
+                      className={`example-btn example-btn--${example.level.toLowerCase()}`}
+                      onClick={() => loadExample(example)}
+                      disabled={loading}
+                    >
+                      {example.level} risk
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <label className="field-label" htmlFor="rawText">
                 Paste offer text
               </label>
@@ -600,7 +679,10 @@ export default function App() {
             )}
           </>
         )}
+        </div>
       </main>
+      <footer className="footer">© 2026 Code Ninjas</footer>
     </div>
   );
 }
+

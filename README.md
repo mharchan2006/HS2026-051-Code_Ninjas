@@ -1,40 +1,114 @@
-# ScamCheck – Opportunity Verification
+# ScamCheck
 
-An AI-powered tool that analyzes submitted job/internship offers and 
-generates a risk score with warning indicators to help students avoid scams.
+A tool for checking whether a job/internship offer shows signs of being a scam.
+Paste in the offer text, and Gemini analyzes it for a risk score, warning flags
+(with the exact matched phrase and why it's a red flag), suspicious links, and
+concrete next-step guidance — in English, Hindi, Tamil, Telugu, or Bengali.
 
-## Team
-Code_Ninjas
+## Project layout
 
-Core functionality
+```
+backend/    Express API — calls Gemini, stores history in memory, generates share links
+frontend/   Vite + React app — form, results, mascot, history, lightweight login
+```
 
-AI-powered risk analysis of job/internship offers using Gemini
-Risk score (0-100) with Low/Medium/High classification
-Animated circular gauge that fills and color-shifts based on score
+## Features
 
-Detection depth
+- Risk score, level, and **AI confidence** in the verdict
+- Warning flags with matched text, reason, and a **severity** tag (critical/moderate/minor)
+- **Domain reputation check** — suspicious links are looked up via free RDAP registry
+  data to show how recently the domain was registered (very new domains are a
+  common scam signal)
+- **"What a genuine offer usually has"** comparison against this one
+- **Simple / Detailed** explanation style toggle
+- History, share links, and a **Trends dashboard** (most common flags, checks by
+  source, average score) aggregated from your own history
+- **Follow-up chat** — ask a specific question about any result and get an
+  answer grounded in that offer's text
 
-Specific warning flags detected in the offer text
-Suspicious link/domain detection embedded in offers
-"What to do next" actionable guidance tailored to risk level
+## Running it
 
-Personalization & history
+Requires **Node 18+** (the backend uses the built-in `fetch` for domain lookups).
 
-Lightweight login (name/email, no password) to personalize the experience
-Per-user history of past checks, browsable and re-openable
-Multilingual results — English, Hindi, Tamil, Telugu, Bengali
+**Backend**
 
-Sharing
+```
+cd backend
+npm install
+cp .env.example .env   # then paste your Gemini API key into .env
+npm start
+```
 
-"Copy Share Summary" — one-click copy of a formatted report to warn others
+Runs on http://localhost:5000.
 
-Design/UX
+**Frontend** (in a separate terminal)
 
-Custom shield mascot that visually reacts to risk level — small and calm by default, grows large and sword-wielding for High risk, friendly/welcoming for Low risk
-Clean, trustworthy navy/blue design (red reserved only for actual high-risk results, not decoration)
-Loading states, staggered flag animations, smooth result transitions
-Fully responsive for mobile
+```
+cd frontend
+npm install
+npm run dev
+```
 
-Source tracking
+Runs on http://localhost:3000, talking to the backend at `http://localhost:5000`
+(see `API_BASE` in `src/App.jsx` if you need to point it elsewhere).
 
-Users tag where the offer came from (WhatsApp, Email, Instagram, LinkedIn, Other) — directly reflecting your problem statement's framing
+## Notes
+
+- Login is name/email only — no password, no real auth. It's there to
+  personalize history, not to secure anything.
+- History and shared reports are stored in memory on the backend, so they
+  reset whenever the server restarts. Swap in a real DB before deploying.
+- Image upload (screenshot submission) is the one contract feature not yet
+  built — it's last on the priority list in CONTRACT.md and would need a
+  Gemini vision call plus a file input on the frontend.
+
+## Deploying to Google Cloud Run
+
+Both `backend/` and `frontend/` include a `Dockerfile`, so each deploys as
+its own Cloud Run service.
+
+**One-time setup**
+
+```
+gcloud init
+gcloud auth login
+gcloud config set project YOUR_PROJECT_ID
+gcloud services enable run.googleapis.com artifactregistry.googleapis.com cloudbuild.googleapis.com
+```
+
+**1. Deploy the backend**
+
+```
+cd backend
+gcloud run deploy scamcheck-backend --source . --region asia-south1 --allow-unauthenticated --set-env-vars GEMINI_API_KEY=your_actual_key_here
+```
+
+Copy the printed Service URL (e.g. `https://scamcheck-backend-xxxxx-el.a.run.app`).
+
+**2. Point the frontend at it**
+
+In `frontend/src/App.jsx`, update:
+
+```js
+const API_BASE = "https://scamcheck-backend-xxxxx-el.a.run.app";
+```
+
+**3. Deploy the frontend**
+
+```
+cd ../frontend
+gcloud run deploy scamcheck-frontend --source . --region asia-south1 --allow-unauthenticated
+```
+
+The printed URL is your live app.
+
+**Redeploying after changes** — just rerun the matching `gcloud run deploy`
+command from that folder; it rebuilds and redeploys automatically.
+
+Notes:
+- `--allow-unauthenticated` is required on both so the frontend can call the
+  backend publicly and so you (or judges) can open the app in a browser.
+- Never commit your `GEMINI_API_KEY` — it's passed via `--set-env-vars` at
+  deploy time, not stored in code.
+- Cold starts are normal on the free tier; hit the URL once before a live
+  demo to warm it up.
