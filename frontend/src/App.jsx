@@ -3,7 +3,7 @@ import MascotShield from "./MascotShield.jsx";
 import RiskGauge from "./RiskGauge.jsx";
 import "./App.css";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://hs2026-051-code-ninjas.onrender.com";
 const SOURCES = ["WhatsApp", "Email", "Instagram", "LinkedIn", "Other"];
 const LANGUAGES = [
   { code: "en", label: "English" },
