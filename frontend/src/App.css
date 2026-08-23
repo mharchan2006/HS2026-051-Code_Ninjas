@@ -638,3 +638,277 @@
 .action-steps__list li {
   margin-bottom: 4px;
 }
+
+/* ---------- Share button ---------- */
+.btn-share {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: none;
+  border-radius: 10px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-share:hover:not(:disabled) {
+  background: #d7e5fc;
+}
+
+.btn-share:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* ---------- Busy textarea while analyzing ---------- */
+.textarea--busy {
+  background: repeating-linear-gradient(
+    45deg,
+    #f5f7fb,
+    #f5f7fb 10px,
+    #eef1f7 10px,
+    #eef1f7 20px
+  );
+  background-size: 200% 200%;
+  animation: shimmer 1.2s linear infinite;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 28px 0%;
+  }
+}
+
+.select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  margin-top: 24px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.empty-state .mascot {
+  opacity: 0.6;
+}
+
+/* ---------- Expandable flags ---------- */
+.flag-chip--clickable {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.flag-chip--clickable:hover {
+  filter: brightness(0.95);
+}
+
+.flag-chip--open {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.flag-detail {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--red-soft);
+  border-radius: 10px;
+  text-align: left;
+  animation: flagDetailIn 0.2s ease;
+}
+
+@keyframes flagDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flag-detail__matched {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--red);
+  margin: 0 0 6px;
+  font-style: italic;
+}
+
+.flag-detail__reason {
+  font-size: 0.88rem;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---------- Active nav tab ---------- */
+.header__history-btn--active {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ---------- Confidence note ---------- */
+.confidence-note {
+  margin: 4px 0 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- Flag severity coloring ---------- */
+.flag-chip--critical {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.flag-chip--moderate {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.flag-chip--minor {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.severity-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.severity-badge--critical {
+  background: var(--red);
+  color: #fff;
+}
+.severity-badge--moderate {
+  background: var(--amber);
+  color: #fff;
+}
+.severity-badge--minor {
+  background: var(--green);
+  color: #fff;
+}
+
+/* ---------- Domain age meta on link chips ---------- */
+.flag-chip__meta {
+  opacity: 0.75;
+  font-size: 0.8em;
+}
+
+/* ---------- Legit comparison ---------- */
+.legit-comparison {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.legit-comparison__text {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--blue-soft);
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+/* ---------- Trend dashboard ---------- */
+.stats-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stats-tile {
+  flex: 1;
+  min-width: 120px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stats-tile__value {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--navy);
+}
+
+.stats-tile__label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Follow-up chat ---------- */
+.follow-up {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.follow-up__item {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.follow-up__question {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--navy);
+}
+
+.follow-up__answer {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.follow-up__form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.follow-up__submit {
+  width: auto;
+  padding: 10px 18px;
+  flex-shrink: 0;
+}
